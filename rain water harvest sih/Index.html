@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rain Water Harvesting Assessment</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Client Information Page -->
+    <div id="clientInfoPage" class="page active">
+        <div class="container">
+            <div class="header">
+                <h1>RAIN WATER HARVESTING</h1>
+                <p>on-spot assessment of rooftop rainwater harvesting<br>&recharge potential</p>
+                <div class="header-icon">
+                    <i class="fas fa-cloud-rain"></i>
+                    <i class="fas fa-home"></i>
+                    <i class="fas fa-tint"></i>
+                </div>
+            </div>
+
+            <div class="client-form-container">
+                <h2>CLIENT INFORMATION</h2>
+                <form id="clientForm">
+                    <div class="form-group">
+                        <label for="name">NAME</label>
+                        <input type="text" id="name" name="name" placeholder="Enter name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">PHONE</label>
+                        <input type="tel" id="phone" name="phone" placeholder="Enter phone" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">EMAIL</label>
+                        <input type="email" id="email" name="email" placeholder="Enter email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="address">ADDRESS</label>
+                        <textarea id="address" name="address" placeholder="Address" required></textarea>
+                    </div>
+
+                    <div class="terms-group">
+                        <input type="checkbox" id="terms" name="terms" required>
+                        <label for="terms">I agree to all the terms and conditions</label>
+                    </div>
+
+                    <button type="submit" class="submit-btn">submit</button>
+                </form>
+
+                <div class="contact-info">
+                    <a href="#" onclick="showContactInfo()">contact info.</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Water Harvesting Assessment Page -->
+    <div id="assessmentPage" class="page">
+        <div class="container">
+            <div class="header">
+                <h1>RAIN WATER HARVESTING</h1>
+                <p>on-spot assessment of rooftop rainwater harvesting<br>&recharge potential</p>
+                <div class="header-icon">
+                    <i class="fas fa-cloud-rain"></i>
+                    <i class="fas fa-home"></i>
+                    <i class="fas fa-tint"></i>
+                </div>
+            </div>
+
+            <div class="assessment-container">
+                <div class="assessment-form">
+                    <h2>Water Recharge Assessment</h2>
+                    <div class="language-selector">
+                        <select id="language">
+                            <option value="english">English</option>
+                            <option value="hindi">Hindi</option>
+                            <option value="marathi">Marathi</option>
+                        </select>
+                    </div>
+
+                    <form id="assessmentForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="roofArea">Roof Area</label>
+                                <div class="input-with-unit">
+                                    <input type="number" id="roofArea" name="roofArea" placeholder="500" required>
+                                    <span class="unit">sq m</span>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="location">Location</label>
+                                <div class="location-input">
+                                    <input type="text" id="location" name="location" placeholder="Enter location.." required>
+                                    <button type="button" id="getLocation" class="location-btn">
+                                        <i class="fas fa-map-marker-alt"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="openSpace">Open Space</label>
+                                <div class="input-with-unit">
+                                    <input type="number" id="openSpace" name="openSpace" placeholder="800" required>
+                                    <span class="unit">sq m</span>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="soilType">Soil Type</label>
+                                <select id="soilType" name="soilType" required>
+                                    <option value="">Select soil type</option>
+                                    <option value="clay">Clay</option>
+                                    <option value="sandy">Sandy</option>
+                                    <option value="loamy">Loamy</option>
+                                    <option value="rocky">Rocky</option>
+                                    <option value="mixed">Mixed</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="gpsCoords">GPS Coordinates</label>
+                            <div class="gps-input">
+                                <input type="text" id="gpsCoords" name="gpsCoords" placeholder="GPS coordinates" readonly>
+                                <button type="button" id="pinLocation" class="pin-btn">
+                                    <i class="fas fa-map-pin"></i> pin
+                                </button>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="calculate-btn">Calculate Assessment</button>
+                    </form>
+                </div>
+
+                <div class="solutions-panel">
+                    <h3>Solutions</h3>
+                    <div class="solution-cards">
+                        <div class="solution-card">
+                            <div class="card-icon">
+                                <i class="fas fa-database"></i>
+                            </div>
+                            <p>Rainfall Data<br>Integration</p>
+                        </div>
+                        <div class="solution-card">
+                            <div class="card-icon">
+                                <i class="fas fa-home"></i>
+                            </div>
+                            <p>Rooftop Area<br>Assessment</p>
+                        </div>
+                        <div class="solution-card">
+                            <div class="card-icon">
+                                <i class="fas fa-calculator"></i>
+                            </div>
+                            <p>Recharge<br>Potential Calculator</p>
+                        </div>
+                        <div class="solution-card">
+                            <div class="card-icon">
+                                <i class="fas fa-leaf"></i>
+                            </div>
+                            <p>Eco-friendly<br>& Sustainable</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Results Page -->
+    <div id="resultsPage" class="page">
+        <div class="container">
+            <div class="header">
+                <h1>RAIN WATER HARVESTING</h1>
+                <p>Assessment Results</p>
+            </div>
+
+            <div class="results-container">
+                <div class="client-summary">
+                    <h3>Client Information</h3>
+                    <div id="clientSummary"></div>
+                </div>
+
+                <div class="assessment-results">
+                    <h3>Water Harvesting Assessment</h3>
+                    <div class="results-grid">
+                        <div class="result-card">
+                            <h4>Rainfall Data</h4>
+                            <div id="rainfallData"></div>
+                        </div>
+                        <div class="result-card">
+                            <h4>Water Storage Potential</h4>
+                            <div id="storageCapacity"></div>
+                        </div>
+                        <div class="result-card">
+                            <h4>Recommended System</h4>
+                            <div id="recommendedSystem"></div>
+                        </div>
+                        <div class="result-card">
+                            <h4>Cost Estimation</h4>
+                            <div id="costEstimation"></div>
+                        </div>
+                        <div class="result-card">
+                            <h4>Soil Requirements</h4>
+                            <div id="soilRequirements"></div>
+                        </div>
+                        <div class="result-card">
+                            <h4>Groundwater Impact</h4>
+                            <div id="groundwaterImpact"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button onclick="generateReport()" class="generate-report-btn">Generate Full Report</button>
+                    <button onclick="startNewAssessment()" class="new-assessment-btn">New Assessment</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Info Modal -->
+    <div id="contactModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Contact Information</h3>
+            <div class="contact-details">
+                <p><i class="fas fa-phone"></i> +91 98765 43210</p>
+                <p><i class="fas fa-envelope"></i> info@rainwaterharvesting.com</p>
+                <p><i class="fas fa-map-marker-alt"></i> 123 Green Street, Eco City, India</p>
+                <p><i class="fas fa-globe"></i> www.rainwaterharvesting.com</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
